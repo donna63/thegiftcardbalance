@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>thegiftcardbalance — demo</title>
+
+    <!-- Tailwind CDN for quick demo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for right-arrow icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-M8f0kF2QmYf4lq6k2Q2q9e3h5f9F1Q6Kx1Yj3bR6g9Q2k1x7G2z4x7f9Q2k1x7G2z4x7f9Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+      /* Extra styles to recreate the symmetrical wing shapes from the screenshot */
+      body { 
+        background: #0f1720;
+        background-image: url(bg1.png);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+    
+    }
+
+      .wing {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 32%;
+        height: 72%;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .wing-left { left: 0; }
+      .wing-right { right: 0; transform: translateY(-50%) scaleX(-1); }
+
+      /* stacked rounded bars */
+      .wing .stack {
+        width: 85%;
+        height: 85%;
+        display: grid;
+        grid-template-rows: repeat(5, 1fr);
+        gap: 2.2rem;
+        align-content: center;
+      }
+
+      .wing .bar {
+        border-radius: 999px;
+        height: 2.2rem;
+        background: linear-gradient(180deg, rgba(85,95,141,0.18), rgba(30,41,59,0.6));
+        box-shadow: inset 0 -6px 0 rgba(0,0,0,0.35);
+        transform-origin: left center;
+      }
+
+      /* slightly larger bars at top/bottom to mimic perspective */
+      .wing .bar:nth-child(1){ height:3.2rem }
+      .wing .bar:nth-child(5){ height:3.6rem }
+
+      /* center column background subtle border */
+      .center-wrap { min-height: 100vh; display:flex; align-items:center; justify-content:center; }
+
+      /* make the rounded outlined buttons like the screenshot */
+      .link-card {
+        border: 3px solid rgba(206,201,191,0.25);
+        background: rgba(7,12,20,0.55);
+        backdrop-filter: blur(6px);
+      }
+
+      /* small decorative top title */
+      .site-title { font-family: 'Inter', sans-serif; letter-spacing: 1px; }
+
+      @media (max-width: 900px){
+        .wing { display:none }
+        .center-col { width: 92%; }
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <!-- Decorative wings -->
+    <!-- <div class="wing wing-left">
+      <div class="stack">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+
+    <div class="wing wing-right" aria-hidden="true">
+      <div class="stack">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+    </div> -->
+
+    <!-- Center content --> 
+    <main class="center-wrap">
+      <div class="w-full max-w-xl center-col text-center px-6">
+        <h1 class="site-title text-2xl md:text-3xl font-extrabold text-slate-100 mb-6">thegiftcardbalance</h1>
+
+        <p class="text-xs text-slate-400 mb-6">Related Searches:</p>
+
+        <div class="space-y-4 text-center">
+          <!-- Link cards -->
+          <a href="giftcardchecker.html" class="link-card flex text-center items-center justify-between px-6 py-6 rounded-lg text-left text-slate-100 font-extrabold text-lg hover:scale-[1.01] transition-transform duration-150">
+            <span class="text-center">CHECK YOUR GIFT CARD BALANCE</span>
+            <i class="fa-solid fa-chevron-right text-2xl text-slate-100"></i>
+          </a>
+
+          <a href="#" class="link-card flex items-center justify-between px-6 py-6 rounded-lg text-left text-slate-100 font-extrabold text-lg hover:scale-[1.01] transition-transform duration-150">
+            <span>NATIVE AMERICAN GIFTS</span>
+            <i class="fa-solid fa-chevron-right text-2xl text-slate-100"></i>
+          </a>
+
+          <a href="giftcardchecker.html" class="link-card flex items-center justify-between px-6 py-6 rounded-lg text-left text-slate-100 font-extrabold text-lg hover:scale-[1.01] transition-transform duration-150">
+            <span>GIFT CARD BALANCE INQUIRY</span>
+            <i class="fa-solid fa-chevron-right text-2xl text-slate-100"></i>
+          </a>
+
+          <a href="giftcardchecker.html" class="link-card flex items-center justify-between px-6 py-6 rounded-lg text-left text-slate-100 font-extrabold text-lg hover:scale-[1.01] transition-transform duration-150">
+            <span>FIND YOUR GIFT CARD BALANCE</span>
+            <i class="fa-solid fa-chevron-right text-2xl text-slate-100"></i>
+          </a>
+
+          <a href="#" class="link-card flex items-center justify-between px-6 py-6 rounded-lg text-left text-slate-100 font-extrabold text-lg hover:scale-[1.01] transition-transform duration-150">
+            <span>5 BEST CAR INSURANCE FOR SENIORS</span>
+            <i class="fa-solid fa-chevron-right text-2xl text-slate-100"></i>
+          </a>
+        </div>
+
+        <div class="mt-8">
+          <a href="#" class="text-xs text-slate-500">Privacy policy</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // simple keyboard & click accessibility for cards
+      document.querySelectorAll('.link-card').forEach(function(el){
+        el.setAttribute('role','button');
+        el.setAttribute('tabindex','0');
+        el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { el.click(); } });
+        el.addEventListener('click', function(e){
+          // show a quick ripple / click effect
+          el.animate([
+            { transform: 'scale(1)' },
+            { transform: 'scale(0.995)' },
+            { transform: 'scale(1)' }
+          ], { duration: 200 });
+        });
+      });
+    </script>
+  </body>
+</html>
